@@ -1,8 +1,15 @@
 # Elementary Proofs of Four Positivity Conjectures of Andrews and El Bachraoui (arXiv:2507.09276)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24829975.svg)](https://doi.org/10.5281/zenodo.24829975)
+
 Complete, self-contained elementary proofs and Python/SymPy verification for **Conjectures 2, 3, 4, and 5** of George E. Andrews and Mohamed El Bachraoui, *"Certain positive $q$-series and inequalities for two-color partitions"* ([arXiv:2507.09276](https://arxiv.org/abs/2507.09276); *Arabian Journal of Mathematics* 15(2), 551–560, 2026).
 
 *(Note: Conjecture 1 was proved by Shane Chern and Chun Wang in [arXiv:2601.19845](https://arxiv.org/abs/2601.19845).)*
+
+## Citation
+
+- **Zenodo Concept DOI (all versions):** [https://doi.org/10.5281/zenodo.24829975](https://doi.org/10.5281/zenodo.24829975)
+- **Version v1.0.0 DOI:** [https://doi.org/10.5281/zenodo.24829976](https://doi.org/10.5281/zenodo.24829976)
 
 ## Main Results Proved
 

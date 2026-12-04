@@ -5,6 +5,8 @@ authors:
   - family-names: "Kumar"
     given-names: "Gaurang"
 date-released: "2026-12-04"
+version: "1.0.0"
+doi: "10.5281/zenodo.24829975"
 repository-code: "https://github.com/hapybeing/andrews-el-bachraoui-positivity-proofs"
 license: "MIT"
 keywords:

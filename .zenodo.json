@@ -1,0 +1,29 @@
+{
+  "title": "Elementary Proofs of Four Positivity Conjectures of Andrews and El Bachraoui on Two-Color Partitions",
+  "description": "Complete elementary proofs and Python/SymPy verification for Conjectures 2, 3, 4, and 5 of George E. Andrews and Mohamed El Bachraoui (arXiv:2507.09276; Arabian Journal of Mathematics 15(2), 551-560, 2026).",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Kumar, Gaurang"
+    }
+  ],
+  "keywords": [
+    "q-series",
+    "two-color partitions",
+    "partition inequalities",
+    "positivity",
+    "Heine transformation",
+    "Dirichlet hyperbola method",
+    "Wallis inequality",
+    "Andrews-El Bachraoui conjectures"
+  ],
+  "license": "CC-BY-4.0",
+  "related_identifiers": [
+    {
+      "identifier": "10.48550/arXiv.2507.09276",
+      "relation": "cites",
+      "scheme": "doi"
+    }
+  ]
+}

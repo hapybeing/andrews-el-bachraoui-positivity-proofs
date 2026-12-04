@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use these proofs or verification scripts, please cite this work."
+title: "Elementary Proofs of Four Positivity Conjectures of Andrews and El Bachraoui on Two-Color Partitions"
+authors:
+  - family-names: "Kumar"
+    given-names: "Gaurang"
+date-released: "2026-12-04"
+repository-code: "https://github.com/hapybeing/andrews-el-bachraoui-positivity-proofs"
+license: "MIT"
+keywords:
+  - q-series
+  - two-color partitions
+  - positivity
+  - Andrews-El Bachraoui conjectures

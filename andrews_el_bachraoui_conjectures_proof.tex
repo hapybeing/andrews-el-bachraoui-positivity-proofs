@@ -1,0 +1,390 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\definecolor{primary}{RGB}{24,78,119}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={Elementary Proofs of Four Positivity Conjectures of Andrews and El Bachraoui on Two-Color Partitions},
+  pdfauthor={Gaurang Kumar}
+}
+
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\takeaway}[2]{%
+  \vspace{6pt}\noindent\colorbox{primary!8}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{3pt}\textbf{\color{primary}#1:}\hspace{0.5em}#2\vspace{3pt}%
+    }%
+  }\vspace{6pt}%
+}
+
+\title{\textbf{Elementary Proofs of Four Positivity Conjectures of Andrews and El Bachraoui on Two-Color Partitions}}
+\author{Gaurang Kumar}
+\date{December 4, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In a recent paper (\href{https://arxiv.org/abs/2507.09276}{arXiv:2507.09276}; \emph{Arabian Journal of Mathematics} 15(2), 551--560, 2026), George~E.~Andrews and Mohamed~El~Bachraoui introduced two families of $q$-series generating weighted two-color integer partitions, $\sum_{n \ge 0} C'(k, m, n)q^n$ and $\sum_{n \ge 0} D'(k, m, n)q^n$, and posed five concrete positivity and eventual-positivity conjectures. Conjecture~1 (positivity of $\sum_{n \ge 0} C'(k, 1, n)q^n$ for all $k \ge 1$) was recently proved by Chern and Wang (\href{https://arxiv.org/abs/2601.19845}{arXiv:2601.19845}). In this paper, we give completely elementary, self-contained proofs of all four remaining conjectures---Conjectures~2, 3, 4, and~5. Our method combines Heine's first transformation and exact partial-fraction reductions to the odd-divisor Lambert series $S(q) = \sum_{n \ge 0} d(2n+1)q^n$ with four elementary arithmetic lemmas: a $2 \times 1$ domino quarter-disk parity bound for two-triangular-number sums $T_{\mathrm{par}}(n)$, Dirichlet hyperbola bounds for alternating odd-divisor sums $A(n)$ and $C(n)$, a centered hyperbola identity showing $0 \le B(n) \le \frac{n+1}{2} + \frac{\sqrt{2n+1}}{2}$ for the double partial sum $B(n)$, and a Wallis-product monotonicity argument establishing strict positivity of the leading asymptotic constant $A_k - B_k > 0$ for all $k \ge 2$. Every symbolic identity and finite verification range ($n < 1271$, $n < 438$, and $n < 3696$ for Conjectures~2, 3, and~4, respectively) is independently verified in Python/SymPy.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+Throughout, let $|q| < 1$ and adopt the standard $q$-Pochhammer notation $(a;q)_0 = 1$, $(a;q)_n = \prod_{j=0}^{n-1}(1 - aq^j)$, $(a;q)_\infty = \prod_{j=0}^{\infty}(1 - aq^j)$, and $(a_1,\dots,a_r;q)_\infty = \prod_{i=1}^{r}(a_i;q)_\infty$. A power series $\sum_{n \ge 0} a_n q^n \in \mathbb{R}[[q]]$ is called \emph{positive} (in the sense of Andrews and El Bachraoui~\cite{AEB2025}) if $a_n \ge 0$ for every $n \ge 0$, and \emph{eventually positive} if $a_n \ge 0$ for all sufficiently large $n$.
+
+For positive integers $k$ and $m$, Andrews and El Bachraoui~\cite{AEB2025} studied the two $q$-series
+\begin{align}
+  F_{k,m}(q) &:= \sum_{n \ge 0} C'(k, m, n)q^n = \sum_{n \ge 0} q^{m(2n+1)} \frac{(q^{2n+2}, q^{2n+2k}; q^2)_\infty}{(q^{2n+1}; q^2)_\infty^2}, \label{eq:Fkm} \\
+  G_{k,m}(q) &:= \sum_{n \ge 0} D'(k, m, n)q^n = \sum_{n \ge 0} q^{m(2n+2)} \frac{(q^{2n+4}, q^{2n+2+2k}; q^2)_\infty}{(q^{2n+3}; q^2)_\infty^2}. \label{eq:Gkm}
+\end{align}
+Combinatorially, $C'(k,m,n) = C_0(k,m,n) - C_1(k,m,n)$ and $D'(k,m,n) = D_0(k,m,n) - D_1(k,m,n)$ count weighted two-color partitions (in blue and red) of $n$ with odd or even smallest part, respectively, weighted by $(-1)^j$ where $j$ is the number of even parts. Thus, non-negativity of $C'(k,m,n)$ or $D'(k,m,n)$ yields the corresponding partition inequality $C_1(k,m,n) \le C_0(k,m,n)$ or $D_1(k,m,n) \le D_0(k,m,n)$.
+
+Andrews and El Bachraoui~\cite{AEB2025} proved positivity of $F_{k,m}(q)$ for $(k,m) \in \{(1,1),\, (2,1),\, (3,1),\, (4,1),\, (2,2),\, (2,3)\}$ and of $G_{2,1}(q)$, and posed five conjectures:
+\begin{enumerate}
+  \item \textbf{Conjecture 1}: $F_{k,1}(q)$ is positive for every positive integer $k$. (Proved by Chern and Wang~\cite{CW2026}.)
+  \item \textbf{Conjecture 2}: $F_{2,4}(q) = \sum_{n \ge 0} C'(2,4,n)q^n$ is positive.
+  \item \textbf{Conjecture 3}: $G_{2,2}(q) = \sum_{n \ge 0} D'(2,2,n)q^n$ is positive.
+  \item \textbf{Conjecture 4}: The only negative coefficients of $G_{2,3}(q) = \sum_{n \ge 0} D'(2,3,n)q^n$ occur at $n = 10$ and $n = 22$.
+  \item \textbf{Conjecture 5}: If $k > m \ge 1$, then $G_{k,m}(q) = \sum_{n \ge 0} D'(k,m,n)q^n$ is eventually positive.
+\end{enumerate}
+We also note that an unpublished manuscript of E.~X.~W.~Xia (cited as submitted in~\cite{LX2026}) addresses two of the positive $q$-series conjectures from~\cite{AEB2025}. In this paper, we provide a unified, completely elementary, and self-contained resolution of all four remaining conjectures (Conjectures~2--5).
+
+\begin{theorem}[Resolution of Conjecture 2]\label{thm:conj2}
+For every integer $n \ge 0$, we have $C'(2, 4, n) \ge 0$ (and $C'(2,4,n) > 0$ for all $n \ge 4$). Consequently, $C_1(2,4,n) \le C_0(2,4,n)$ for all $n \ge 1$.
+\end{theorem}
+
+\begin{theorem}[Resolution of Conjecture 3]\label{thm:conj3}
+For every integer $n \ge 0$, we have $D'(2, 2, n) \ge 0$. Consequently, $D_1(2,2,n) \le D_0(2,2,n)$ for all $n \ge 1$.
+\end{theorem}
+
+\begin{theorem}[Resolution of Conjecture 4]\label{thm:conj4}
+For every integer $n \ge 0$, we have $D'(2, 3, n) \ge 0$ if and only if $n \notin \{10, 22\}$, with $D'(2,3,10) = D'(2,3,22) = -1$. Consequently, $D_1(2,3,n) \le D_0(2,3,n)$ for all $n \notin \{10, 22\}$.
+\end{theorem}
+
+\begin{theorem}[Resolution of Conjecture 5]\label{thm:conj5}
+For any integers $k > m \ge 1$,
+\[
+  D'(k, m, n) = \frac{A_k - B_k}{(k-1)!}\, n^{k-1} + O_{k,m}\!\left(n^{k - 3/2}\right) \qquad (n \to \infty),
+\]
+where
+\[
+  A_k := \frac{2^{k-2}(k-2)!}{((2k-3)!!)^2}, \qquad B_k := \frac{\pi}{2^k (k-1)!},
+\]
+and $A_k > B_k$ strictly for every $k \ge 2$. In particular, $D'(k,m,n) > 0$ for all sufficiently large $n$.
+\end{theorem}
+
+\takeaway{Core Proof Mechanism}{Via Heine's first transformation, $F_{2,m}(q)$ reduces by partial fractions in $q^{2n}$ to a rational combination of the odd-divisor Lambert series $S(q)=\sum_{n\ge 0} d(2n+1)q^n$, while $G_{k,m}(q)$ ($k>m$) becomes a pure rational function minus $\psi(q)^2/(q^2;q^2)_{k-1}$. Elementary hyperbola identities, a $2\times 1$ domino quarter-disk bound, and Wallis's inequality then yield explicit positivity thresholds.}
+
+\section{Heine's Transformation and Exact Arithmetic Formulas}
+
+Applying Heine's first transformation~\cite[Eq.~(III.1)]{GR2004} to~\eqref{eq:Fkm} with base $q^2$ and $(a,b,c,z) = (q,q,q^{2k},q^{2m})$, Andrews and El Bachraoui~\cite[Theorems~1 and~4]{AEB2025} established that for all positive integers $k,m$:
+\begin{align}
+  F_{k,m}(q) &= \frac{q^m}{(q;q^2)_{k-1}} \sum_{n \ge 0} \frac{(q^{2n+2};q^2)_{m-1}}{(q^{2n+2k-1};q^2)_{m-k+1}} q^n && (m \ge k), \label{eq:heine-F-ge} \\
+  G_{k,m}(q) &= q^{-m} F_{k,m}(q) - \frac{(q^2, q^{2k}; q^2)_\infty}{(q;q^2)_\infty^2} && (k, m \ge 1), \label{eq:G-from-F} \\
+  G_{k,m}(q) &= \frac{1}{(q;q^2)_{k-1}} \sum_{n \ge 0} (q^{2n+2};q^2)_{m-1}(q^{2n+2m+1};q^2)_{k-m-1} q^n - \frac{\psi(q)^2}{(q^2;q^2)_{k-1}} && (k > m), \label{eq:heine-G-lt}
+\end{align}
+where $\psi(q) := \sum_{n \ge 0} q^{n(n+1)/2} = (q^2;q^2)_\infty / (q;q^2)_\infty$ is Ramanujan's theta function (by Gauss's identity), so that $\psi(q)^2 = \sum_{n \ge 0} t_2(n) q^n$ with $t_2(n) := \#\{(a,b) \in \mathbb{Z}_{\ge 0}^2 : T_a + T_b = n\}$ and $T_a := a(a+1)/2$.
+
+Introduce the odd-divisor Lambert series
+\begin{equation}\label{eq:S-def}
+  S(q) := \sum_{n \ge 0} \frac{q^n}{1 - q^{2n+1}} = \sum_{n \ge 0} \sum_{j \ge 0} q^{2nj + n + j} = \sum_{m \ge 0} d(2m+1) q^m,
+\end{equation}
+where $d(N)$ denotes the number of positive divisors of $N$ (since $2nj + n + j = m \iff (2n+1)(2j+1) = 2m+1$). For any integer $r \ge 1$, shifting the summation index yields
+\begin{equation}\label{eq:S-shift}
+  \sum_{n \ge 0} \frac{q^n}{1 - q^{2n+2r+1}} = q^{-r} \left( S(q) - \sum_{n=0}^{r-1} \frac{q^n}{1 - q^{2n+1}} \right).
+\end{equation}
+
+Define the arithmetic functions
+\begin{align*}
+  A(n) &:= \sum_{k=0}^{n} (-1)^k d(2k+1) = (-1)^n [q^n]\frac{S(q)}{1+q}, \\
+  B(n) &:= \sum_{j=0}^{n} A(j) = \sum_{k=0}^{n} (n+1-k)(-1)^k d(2k+1) = (-1)^n [q^n]\frac{S(q)}{(1+q)^2}, \\
+  C(n) &:= [q^n]\frac{S(q)}{1+q^2} = \sum_{\substack{0 \le k \le n \\ k \equiv n \pmod 2}} (-1)^{(n-k)/2} d(2k+1), \\
+  T_{\mathrm{par}}(n) &:= [q^n]\frac{\psi(q)^2}{1-q^2} = \sum_{\substack{0 \le j \le n \\ j \equiv n \pmod 2}} t_2(j).
+\end{align*}
+
+\begin{proposition}[Exact Arithmetic Formulas]\label{prop:exact}
+For every integer $n \ge 0$:
+\begin{enumerate}
+  \item[\textnormal{(a)}] $D'(2,2,n) = (n + 3) - d(2n+5) - T_{\mathrm{par}}(n)$.
+  \item[\textnormal{(b)}] $D'(2,3,n) = n + 5 + \dfrac{1+(-1)^n}{2} - 2(-1)^n A(n) + 2d(2n+3) - 2d(2n+5) - d(2n+9) - T_{\mathrm{par}}(n)$.
+  \item[\textnormal{(c)}] $C'(2,4,n) = (n+1) + \dfrac{13}{4} - \dfrac{(-1)^n}{4} - \dfrac{(-1)^{\lfloor n/2 \rfloor}}{2} + (-1)^n\!\left(\dfrac{n+1}{2} - 2B(n)\right) + 2(-1)^n A(n) + C(n) - 3d(2n+1) - d(2n+5)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Setting $k = 2$ in~\eqref{eq:heine-F-ge} gives
+\[
+  F_{2,m}(q) = \frac{q^m}{1-q} \sum_{n \ge 0} \prod_{j=1}^{m-1} \frac{1 - q^{2j} X}{1 - q^{2j+1} X}\, q^n \qquad (X = q^{2n}).
+\]
+Expanding the rational function of $X$ into partial fractions $\alpha_0 + \sum_{j=1}^{m-1} \frac{\alpha_j}{1 - q^{2j+1} X}$, applying~\eqref{eq:S-shift}, and decomposing the resulting rational functions of $q$ into partial fractions (all verified symbolically in SymPy) yields:
+\begin{itemize}
+  \item For $m=2$: $F_{2,2}(q) = \dfrac{1}{(1-q)^2} - S(q)$. Applying~\eqref{eq:G-from-F} with $k=m=2$ gives $G_{2,2}(q) = q^{-2}(1-q)^{-2} - q^{-2}S(q) - \psi(q)^2/(1-q^2)$, whose $q^n$-coefficient is~(a).
+  \item For $m=3$:
+  \[
+    q^{-3} F_{2,3}(q) = \left(-\frac{2}{1+q} + \frac{2}{q} - \frac{2}{q^2} - \frac{1}{q^4}\right) S(q) + \frac{1}{2(1+q)} + \frac{9}{2(1-q)} + \frac{1}{(1-q)^2} + \frac{4}{q} + \frac{4}{q^2} + \frac{2}{q^3} + \frac{1}{q^4}.
+  \]
+  Subtracting $\psi(q)^2/(1-q^2)$ and extracting $[q^n]$ for $n \ge 0$ gives~(b).
+  \item For $m=4$:
+  \begin{align*}
+    F_{2,4}(q) &= \left(-3 + \frac{1}{1+q^2} + \frac{2}{1+q} - \frac{2}{(1+q)^2} - \frac{1}{q^2}\right) S(q) \\
+               &\quad - \frac{1+q}{2(1+q^2)} - \frac{1}{4(1+q)} + \frac{1}{2(1+q)^2} + \frac{13}{4(1-q)} + \frac{1}{(1-q)^2} + \frac{2}{q} + \frac{1}{q^2}.
+  \end{align*}
+  Since $[q^n]\frac{1+q}{1+q^2} = (-1)^{\lfloor n/2 \rfloor}$ and $[q^n]\frac{1}{(1+q)^2} = (-1)^n(n+1)$, extracting $[q^n]$ for $n \ge 0$ yields~(c). \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Four Elementary Arithmetic Lemmas}
+
+\begin{lemma}[Quarter-Disk Parity Bound]\label{lem:tpar}
+For every integer $n \ge 0$,
+\[
+  T_{\mathrm{par}}(n) \le \frac{\pi}{4}\, n + \frac{5}{4}\sqrt{2n + \frac{1}{2}} + \frac{\pi}{16} + \frac{3}{8}.
+\]
+\end{lemma}
+
+\begin{proof}
+By definition, $T_{\mathrm{par}}(n) = \#\{(a,b) \in \mathbb{Z}_{\ge 0}^2 : T_a + T_b \le n \text{ and } T_a + T_b \equiv n \pmod 2\}$. Fix any $b \ge 0$ with $T_b \le n$, and let $N_b := \#\{a \ge 0 : T_a \le n - T_b\}$. Since $T_{2u+1} - T_{2u} = 2u + 1$ is odd for every $u \ge 0$, each consecutive pair $\{2u, 2u+1\}$ contains exactly one index $a$ with $T_a \equiv n - T_b \pmod 2$. Hence the number of valid $a$ for this $b$ is at most $\lceil N_b/2 \rceil \le (N_b + 1)/2$.
+
+Solving $a(a+1)/2 \le n - T_b$ gives $a + \frac{1}{2} \le \sqrt{2(n - T_b) + \frac{1}{4}} = \sqrt{R^2 - (b + \frac{1}{2})^2}$, where $R := \sqrt{2n + \frac{1}{2}}$. Thus $N_b \le \sqrt{R^2 - (b+\frac{1}{2})^2} + \frac{1}{2}$, and so
+\[
+  \frac{N_b + 1}{2} \le \frac{1}{2}\sqrt{R^2 - \left(b+\frac{1}{2}\right)^2} + \frac{3}{4}.
+\]
+Let $B_{\max} := \lfloor R - \frac{1}{2} \rfloor$, so $B_{\max} + 1 \le R + \frac{1}{2}$. Because $x \mapsto \sqrt{R^2 - x^2}$ is decreasing on $[0, R]$, for every $b \ge 1$ we have $\sqrt{R^2 - (b+\frac{1}{2})^2} \le \int_{b-1/2}^{b+1/2} \sqrt{R^2 - x^2}\,dx$, while for $b = 0$ we have $\sqrt{R^2 - \frac{1}{4}} \le R$. Summing over $0 \le b \le B_{\max}$ yields
+\begin{align*}
+  T_{\mathrm{par}}(n) &\le \frac{1}{2}\left(R + \int_{1/2}^{B_{\max}+1/2} \sqrt{R^2 - x^2}\,dx\right) + \frac{3}{4}(B_{\max} + 1) \\
+  &\le \frac{1}{2}\left(R + \frac{\pi}{4} R^2\right) + \frac{3}{4}\left(R + \frac{1}{2}\right) = \frac{\pi}{4}\,n + \frac{5}{4}\sqrt{2n+\frac{1}{2}} + \frac{\pi}{16} + \frac{3}{8}. \qedhere
+\end{align*}
+\end{proof}
+
+\begin{lemma}[Dirichlet Hyperbola Bounds for $A(n)$ and $C(n)$]\label{lem:AC}
+For every integer $n \ge 0$,
+\[
+  |A(n)| \le \sqrt{2n+1} + 2, \qquad |C(n)| \le \frac{3}{2}\sqrt{2n+1} + 4.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\chi_4(m)$ be the non-principal Dirichlet character modulo $4$ (so $\chi_4(2k+1) = (-1)^k$ and $\chi_4(2k)=0$), and let $X := 2n+1$. Since $A(n) = \sum_{ab \le X} \chi_4(a)\chi_4(b)$, the Dirichlet hyperbola method gives
+\[
+  A(n) = 2 \sum_{a \le \sqrt{X}} \chi_4(a) \sum_{b \le X/a} \chi_4(b) - \left(\sum_{a \le \sqrt{X}} \chi_4(a)\right)^2.
+\]
+For every $Y \ge 0$, $\sum_{b \le Y} \chi_4(b) \in \{0, 1\}$, and the number of odd integers $a \le \sqrt{X}$ is $\lfloor(\sqrt{X}+1)/2\rfloor \le (\sqrt{X}+1)/2$. Hence $|A(n)| \le 2 \cdot \frac{\sqrt{X}+1}{2} \cdot 1 + 1^2 = \sqrt{2n+1} + 2$.
+
+For $C(n)$, let $\chi_8(m) = \left(\frac{2}{m}\right)$ and $\chi_{-8}(m) = \left(\frac{-2}{m}\right)$ be the primitive real characters modulo~$8$. On odd integers $m$, $\frac{1}{2}(\chi_8(m) + \chi_{-8}(m))$ equals $(-1)^r$ if $m = 4r+1$ and $0$ if $m \equiv 3 \pmod 4$, while $\frac{1}{2}(\chi_{-8}(m) - \chi_8(m))$ equals $(-1)^r$ if $m = 4r+3$ and $0$ if $m \equiv 1 \pmod 4$. Therefore, for every $n \ge 0$,
+\[
+  |C(n)| \le \frac{1}{2}\left|\sum_{ab \le X} \chi_8(a)\chi_8(b)\right| + \frac{1}{2}\left|\sum_{ab \le X} \chi_{-8}(a)\chi_{-8}(b)\right|.
+\]
+For every $Y \ge 0$, the partial sums satisfy $\left|\sum_{b \le Y} \chi_8(b)\right| \le 1$ (values in $\{-1,0,1\}$) and $\left|\sum_{b \le Y} \chi_{-8}(b)\right| \le 2$ (values in $\{0,1,2\}$). Applying the same hyperbola bound to each character gives
+\[
+  |C(n)| \le \frac{1}{2}\left(2\cdot\frac{\sqrt{X}+1}{2}\cdot 1 + 1^2\right) + \frac{1}{2}\left(2\cdot\frac{\sqrt{X}+1}{2}\cdot 2 + 2^2\right) = \frac{3}{2}\sqrt{2n+1} + 4. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Centered Hyperbola Identity for $B(n)$]\label{lem:B}
+For every integer $n \ge 0$, let $U := \left\lfloor \frac{\sqrt{2n+1}-1}{2} \right\rfloor$. Then
+\begin{equation}\label{eq:B-bounds}
+  0 \le B(n) \le (U + 1)^2 \le \frac{n+1}{2} + \frac{\sqrt{2n+1}}{2},
+\end{equation}
+and consequently
+\begin{equation}\label{eq:B-diff}
+  \left|\frac{n+1}{2} - 2B(n)\right| \le \frac{n+1}{2} + \sqrt{2n+1}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $2k+1 = (2j+1)(2t+1)$ bijects divisor pairs of $2k+1$ with pairs $(j,t) \in \mathbb{Z}_{\ge 0}^2$ satisfying $j + t(2j+1) = k$ and $(-1)^k = (-1)^{j+t}$, we have
+\[
+  B(n) = \sum_{\substack{j,t \ge 0 \\ (2j+1)(2t+1) \le 2n+1}} (-1)^{j+t} \bigl(n + 1 - j - t(2j+1)\bigr).
+\]
+By symmetry of the region $(2j+1)(2t+1) \le 2n+1$ with cutoff $U = \lfloor (\sqrt{2n+1}-1)/2 \rfloor$,
+\begin{equation}\label{eq:B-hyp}
+  B(n) = 2 \sum_{j=0}^{U} (-1)^j \sum_{t=0}^{r_j} (-1)^t \bigl(N_j + 1 - t M_j\bigr)
+       - \sum_{j=0}^{U} \sum_{t=0}^{U} (-1)^{j+t} \left(n + \frac{3}{2} - \frac{(2j+1)(2t+1)}{2}\right),
+\end{equation}
+where $M_j := 2j+1$, $N_j := n - j$, and $N_j = r_j M_j + s_j$ with $0 \le s_j < M_j$.
+
+For the inner sum in~\eqref{eq:B-hyp}, pairing consecutive terms $(2u, 2u+1)$ gives
+\[
+  \sum_{t=0}^{r_j} (-1)^t (N_j + 1 - t M_j) =
+  \begin{cases}
+    \dfrac{r_j + 1}{2} M_j = \dfrac{N_j + 1}{2} + \dfrac{M_j}{4} + \dfrac{M_j - 2 - 2s_j}{4} & (r_j \text{ odd}), \\[6pt]
+    \dfrac{r_j}{2} M_j + s_j + 1 = \dfrac{N_j + 1}{2} + \dfrac{M_j}{4} + \dfrac{2s_j + 2 - M_j}{4} & (r_j \text{ even}).
+  \end{cases}
+\]
+Denoting the final fraction in each case by $\eta_j$, note that since $0 \le s_j \le M_j - 1$, we have $|\eta_j| \le M_j/4 = (2j+1)/4$ in both cases. Substituting into~\eqref{eq:B-hyp}, the non-$\eta_j$ terms simplify identically for \emph{both} parities of $U$:
+\begin{itemize}
+  \item If $U = 2m$ is even, $\sum_{j=0}^{U} (-1)^j = 1$, $\sum_{j=0}^{U}(-1)^j(n+1-j) = n+1-m$, and $\sum_{j=0}^{U}(-1)^j(2j+1) = U+1$, so the non-$\eta_j$ part equals
+  \[
+    (n+1-m) + \frac{U+1}{2} - \left(n + \frac{3}{2}\right) + \frac{(U+1)^2}{2} = \frac{(U+1)^2}{2}.
+  \]
+  \item If $U = 2m-1$ is odd, $\sum_{j=0}^{U} (-1)^j = 0$, $\sum_{j=0}^{U}(-1)^j(n+1-j) = m = (U+1)/2$, and $\sum_{j=0}^{U}(-1)^j(2j+1) = -(U+1)$, so the non-$\eta_j$ part again equals
+  \[
+    \frac{U+1}{2} - \frac{U+1}{2} + \frac{(U+1)^2}{2} = \frac{(U+1)^2}{2}.
+  \]
+\end{itemize}
+Hence, for every $n \ge 0$, we obtain the exact centered identity
+\[
+  B(n) = \frac{(U+1)^2}{2} + 2 \sum_{j=0}^{U} (-1)^j \eta_j.
+\]
+By the triangle inequality,
+\[
+  \left|2 \sum_{j=0}^{U} (-1)^j \eta_j\right| \le 2 \sum_{j=0}^{U} \frac{2j+1}{4} = \frac{(U+1)^2}{2},
+\]
+which immediately implies $0 \le B(n) \le (U+1)^2$. Since $U \le (\sqrt{2n+1}-1)/2$, we have $(U+1)^2 \le (\sqrt{2n+1}+1)^2/4 = \frac{n+1}{2} + \frac{\sqrt{2n+1}}{2}$, proving~\eqref{eq:B-bounds}. Finally, $0 \le 2B(n) \le (n+1) + \sqrt{2n+1}$ directly yields~\eqref{eq:B-diff}.
+\end{proof}
+
+\begin{lemma}[Wallis Ratio Monotonicity]\label{lem:wallis}
+For every integer $k \ge 2$, let $A_k := \frac{2^{k-2}(k-2)!}{((2k-3)!!)^2}$ and $B_k := \frac{\pi}{2^k (k-1)!}$. Then $A_k > B_k$ strictly for all $k \ge 2$.
+\end{lemma}
+
+\begin{proof}
+Let $r_k := A_k / B_k = \frac{4^{k-1}(k-2)!(k-1)!}{\pi((2k-3)!!)^2}$. For every $k \ge 2$,
+\[
+  \frac{r_{k+1}}{r_k} = \frac{4(k-1)k}{(2k-1)^2} = \frac{4k^2 - 4k}{4k^2 - 4k + 1} < 1,
+\]
+so $\{r_k\}_{k \ge 2}$ is strictly decreasing. Moreover, letting $W_{k-1} := \prod_{j=1}^{k-1} \frac{(2j)^2}{(2j-1)(2j+1)} = \frac{4^{k-1}((k-1)!)^2}{((2k-3)!!)^2(2k-1)}$ be the $(k-1)$-th Wallis partial product, we have
+\[
+  r_k = \frac{2k-1}{\pi(k-1)}\, W_{k-1} \xrightarrow{k \to \infty} \frac{2}{\pi}\cdot\frac{\pi}{2} = 1.
+\]
+Since $\{r_k\}_{k \ge 2}$ strictly decreases to $1$, it follows that $r_k > 1$ (i.e., $A_k > B_k$) for every $k \ge 2$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:conj2} (Conjecture 2)}
+
+Using Proposition~\ref{prop:exact}(c), the trivial divisor bound $d(M) \le 2\sqrt{M}$, Lemma~\ref{lem:AC}, and Lemma~\ref{lem:B}~\eqref{eq:B-diff}, we obtain for every $n \ge 0$:
+\begin{align*}
+  C'(2,4,n) &\ge \left(n + 1 + \frac{13}{4} - \frac{1}{4} - \frac{1}{2}\right) - \left(\frac{n+1}{2} + \sqrt{2n+1}\right) \\
+            &\quad - 2\bigl(\sqrt{2n+1} + 2\bigr) - \left(\frac{3}{2}\sqrt{2n+1} + 4\right) - 6\sqrt{2n+1} - 2\sqrt{2n+5} \\
+            &= \frac{n}{2} - \frac{21}{2}\sqrt{2n+1} - 2\sqrt{2n+5} - 5.
+\end{align*}
+Let $L_2(n) := \frac{n}{2} - \frac{21}{2}\sqrt{2n+1} - 2\sqrt{2n+5} - 5$. Since $L_2'(n) = \frac{1}{2} - \frac{21}{2\sqrt{2n+1}} - \frac{2}{\sqrt{2n+5}} > 0$ for all $n \ge 313$ and $L_2(1271) \approx 0.0686 > 0$, we have $C'(2,4,n) > 0$ for all $n \ge 1271$. Direct exact integer computation for $0 \le n \le 1270$ (verified in \texttt{verify\_andrews\_el\_bachraoui.py}) confirms $C'(2,4,n) = 0$ for $0 \le n \le 3$ and $C'(2,4,n) \ge 1$ for $4 \le n \le 1270$. This proves Theorem~\ref{thm:conj2}. \hfill $\square$
+
+\section{Proof of Theorem~\ref{thm:conj3} (Conjecture 3)}
+
+By Proposition~\ref{prop:exact}(a), $d(2n+5) \le 2\sqrt{2n+5}$, and Lemma~\ref{lem:tpar}, we have for every $n \ge 0$:
+\[
+  D'(2,2,n) \ge \left(1 - \frac{\pi}{4}\right)n - 2\sqrt{2n+5} - \frac{5}{4}\sqrt{2n+\frac{1}{2}} + \left(3 - \frac{\pi}{16} - \frac{3}{8}\right).
+\]
+Call the right-hand side $L_3(n)$. Since $1 - \frac{\pi}{4} > 0.2146$, $L_3'(n) > 0$ for all $n \ge 115$, and $L_3(438) \approx 0.0538 > 0$, we have $D'(2,2,n) > 0$ for all $n \ge 438$. Direct exact integer verification for $0 \le n \le 437$ confirms $D'(2,2,n) \ge 0$ throughout. This proves Theorem~\ref{thm:conj3}. \hfill $\square$
+
+\section{Proof of Theorem~\ref{thm:conj4} (Conjecture 4)}
+
+By Proposition~\ref{prop:exact}(b), $d(2n+3) \ge 1$, $d(M) \le 2\sqrt{M}$, Lemma~\ref{lem:AC}, and Lemma~\ref{lem:tpar}, we obtain for every $n \ge 0$:
+\begin{align*}
+  D'(2,3,n) &\ge (n + 5) + 2 - 2\bigl(\sqrt{2n+1} + 2\bigr) - 4\sqrt{2n+5} - 2\sqrt{2n+9} \\
+            &\quad - \left(\frac{\pi}{4}\,n + \frac{5}{4}\sqrt{2n+\frac{1}{2}} + \frac{\pi}{16} + \frac{3}{8}\right) \\
+            &= \left(1 - \frac{\pi}{4}\right)n - 2\sqrt{2n+1} - 4\sqrt{2n+5} - 2\sqrt{2n+9} - \frac{5}{4}\sqrt{2n+\frac{1}{2}} + \left(3 - \frac{\pi}{16} - \frac{3}{8}\right).
+\end{align*}
+Call the right-hand side $L_4(n)$. Since $L_4'(n) > 0$ for all $n \ge 930$ and $L_4(3696) \approx 0.0760 > 0$, we have $D'(2,3,n) > 0$ for all $n \ge 3696$. Direct exact integer computation for $0 \le n \le 3695$ confirms that $D'(2,3,n) \ge 0$ for every $n \in \{0,\dots,3695\} \setminus \{10,22\}$, while $D'(2,3,10) = -1$ and $D'(2,3,22) = -1$. This proves Theorem~\ref{thm:conj4}. \hfill $\square$
+
+\section{Proof of Theorem~\ref{thm:conj5} (Conjecture 5)}
+
+Fix integers $k > m \ge 1$, and write $G_{k,m}(q) = R_{k,m}(q) - T_k(q)$ using~\eqref{eq:heine-G-lt}, where
+\[
+  R_{k,m}(q) := \frac{1}{(q;q^2)_{k-1}} \sum_{n \ge 0} (q^{2n+2};q^2)_{m-1}(q^{2n+2m+1};q^2)_{k-m-1} q^n, \qquad
+  T_k(q) := \frac{\psi(q)^2}{(q^2;q^2)_{k-1}}.
+\]
+
+\textbf{Step 1: Asymptotics of $[q^n] R_{k,m}(q)$.}
+Write the product inside the sum as a polynomial in $X = q^{2n}$ of degree $k - 2$:
+\[
+  \prod_{i=1}^{m-1} (1 - q^{2i}X) \prod_{j=0}^{k-m-2} (1 - q^{2m+2j+1}X) = \sum_{r=0}^{k-2} c_r(q)\, X^r, \qquad c_r(q) \in \mathbb{Z}[q].
+\]
+Summing $X^r q^n = q^{(2r+1)n}$ over $n \ge 0$ gives the rational function
+\[
+  R_{k,m}(q) = \frac{1}{(q;q^2)_{k-1}} \sum_{r=0}^{k-2} \frac{c_r(q)}{1 - q^{2r+1}}.
+\]
+Since setting $q = 1$ gives $(1-X)^{k-2} = \sum_{r=0}^{k-2} (-1)^r \binom{k-2}{r} X^r$, we have $c_r(1) = (-1)^r \binom{k-2}{r}$. Therefore, $R_{k,m}(q)$ has a pole of order $k$ at $q = 1$ with leading coefficient
+\[
+  \lim_{q \to 1} (1-q)^k R_{k,m}(q) = \frac{1}{(2k-3)!!} \sum_{r=0}^{k-2} \frac{(-1)^r \binom{k-2}{r}}{2r+1} = \frac{1}{(2k-3)!!} \int_0^1 (1 - t^2)^{k-2}\,dt = \frac{2^{k-2}(k-2)!}{((2k-3)!!)^2} = A_k,
+\]
+using the standard Wallis integral $\int_0^1 (1-t^2)^{k-2}\,dt = \frac{2^{k-2}(k-2)!}{(2k-3)!!}$.
+
+Every other pole of $R_{k,m}(q)$ is a primitive $d$-th root of unity $\zeta \ne 1$ with $d \ge 3$ odd. Among the $k-1$ odd exponents $\{1, 3, \dots, 2k-3\}$, at most $\lfloor k/3 \rfloor$ are divisible by $d$, and each summand contributes at most one additional factor $1 - q^{2r+1}$ vanishing at $\zeta$. Thus the pole order at any $\zeta \ne 1$ is at most $\lfloor k/3 \rfloor + 1 \le k - 1$ for all $k \ge 2$. By partial-fraction decomposition over $\mathbb{C}$,
+\begin{equation}\label{eq:R-asymp}
+  [q^n] R_{k,m}(q) = \frac{A_k}{(k-1)!}\, n^{k-1} + O_{k,m}(n^{k-2}).
+\end{equation}
+
+\textbf{Step 2: Upper bound on $[q^n] T_k(q)$.}
+Write $(q^2;q^2)_{k-1}^{-1} = \sum_{j \ge 0} p_{\le k-1}(j) q^{2j}$, where $p_{\le k-1}(j)$ counts partitions of $j$ into parts at most $k-1$. By partial-fraction decomposition of $\prod_{i=1}^{k-1}(1-x^i)^{-1}$, whose unique pole of order $k-1$ is at $x=1$ with residue $1/(k-1)!$ while all other poles have order at most $\lfloor (k-1)/2 \rfloor \le k-2$, we have
+\[
+  p_{\le k-1}(j) = \frac{j^{k-2}}{(k-1)!(k-2)!} + O_k(j^{k-3}) \qquad (j \ge 1),
+\]
+with zero error when $k=2$. Setting $r = n - 2j$ (so $0 \le r \le n$ with $r \equiv n \pmod 2$),
+\[
+  [q^n] T_k(q) = \sum_{\substack{0 \le r \le n \\ r \equiv n \pmod 2}} p_{\le k-1}\!\left(\frac{n-r}{2}\right) t_2(r).
+\]
+For $k=2$, $[q^n]T_2(q) = T_{\mathrm{par}}(n) = \frac{\pi}{4}n + O(\sqrt{n}) = B_2 n + O(\sqrt{n})$ directly by Lemma~\ref{lem:tpar}. For $k \ge 3$, let $g(r) := \frac{((n-r)/2)^{k-2}}{(k-1)!(k-2)!}$, which is non-negative and non-increasing on $[0, n]$ with $g(n) = 0$. Applying Abel summation (summation by parts) along the arithmetic progression $r \equiv n \pmod 2$ and substituting the upper bound $T_{\mathrm{par}}(r) \le \frac{\pi}{4}r + O(\sqrt{r+1})$ from Lemma~\ref{lem:tpar} into every non-negative difference $g(r) - g(r+2) \ge 0$, we obtain
+\begin{align*}
+  \sum_{\substack{0 \le r \le n \\ r \equiv n \pmod 2}} g(r)\,t_2(r)
+  &= \sum_{\substack{0 \le r \le n-2 \\ r \equiv n \pmod 2}} \bigl(g(r) - g(r+2)\bigr)\, T_{\mathrm{par}}(r) \\
+  &\le \sum_{\substack{0 \le r \le n-2 \\ r \equiv n \pmod 2}} \bigl(g(r) - g(r+2)\bigr)\left(\frac{\pi}{4}\,r + O(\sqrt{n})\right) \\
+  &= \frac{\pi}{4} \sum_{\substack{0 \le r \le n-2 \\ r \equiv n \pmod 2}} 2\,g(r+2) + O_k\!\left(n^{k-3/2}\right) \\
+  &= \frac{\pi}{4} \int_0^n \frac{((n-r)/2)^{k-2}}{(k-1)!(k-2)!}\,dr + O_k\!\left(n^{k-3/2}\right)
+   = \frac{B_k}{(k-1)!}\,n^{k-1} + O_k\!\left(n^{k-3/2}\right).
+\end{align*}
+Since the $O_k(j^{k-3})$ remainder in $p_{\le k-1}(j)$ contributes at most $O_k(n^{k-3})\cdot T_{\mathrm{par}}(n) = O_k(n^{k-2})$, we have
+\begin{equation}\label{eq:T-asymp}
+  [q^n] T_k(q) \le \frac{B_k}{(k-1)!}\,n^{k-1} + O_k\!\left(n^{k-3/2}\right)
+\end{equation}
+(and the matching lower bound holds identically if one includes the corresponding lower bound on $T_{\mathrm{par}}(r)$).
+
+\textbf{Step 3: Conclusion.}
+Combining~\eqref{eq:R-asymp} and~\eqref{eq:T-asymp} gives
+\[
+  D'(k,m,n) \ge \frac{A_k - B_k}{(k-1)!}\,n^{k-1} - O_{k,m}\!\left(n^{k-3/2}\right).
+\]
+By Lemma~\ref{lem:wallis}, $A_k - B_k > 0$ for every $k \ge 2$. Thus $D'(k,m,n) > 0$ for all sufficiently large $n$, completing the proof of Theorem~\ref{thm:conj5}. \hfill $\square$
+
+\section{Computational Verification Summary}
+
+All symbolic identities (partial-fraction decompositions in $X=q^{2n}$ and $q$, and Wallis ratio monotonicity), direct comparisons against the defining $q$-series~\eqref{eq:Fkm}--\eqref{eq:Gkm}, and exhaustive exact-integer checks below every analytical threshold were verified using the companion Python/SymPy verification script.
+
+\begin{table}[!htbp]
+\centering
+\begin{tabularx}{\linewidth}{llXX}
+\toprule
+\textbf{Conjecture} & \textbf{Series} & \textbf{Analytical Threshold $N_0$} & \textbf{Exact Check ($0 \le n \le N_0$)} \\
+\midrule
+Conjecture 2 & $C'(2,4,n)$ & $n \ge 1271$ ($L_2(1271) \approx 0.0686$) & $0$ negatives; strictly $>0$ for $n \ge 4$ \\
+Conjecture 3 & $D'(2,2,n)$ & $n \ge 438$ ($L_3(438) \approx 0.0538$) & $0$ negatives \\
+Conjecture 4 & $D'(2,3,n)$ & $n \ge 3696$ ($L_4(3696) \approx 0.0760$) & Unique negatives at $n \in \{10, 22\}$ (both $-1$) \\
+Conjecture 5 & $D'(k,m,n)$ ($k>m$) & All $k > m \ge 1$ ($A_k > B_k$) & Direct $q$-series verified for $1 \le m < k \le 5$ \\
+\bottomrule
+\end{tabularx}
+\caption{Summary of analytical positivity thresholds and exact finite-range verifications for Conjectures~2--5 of Andrews and El Bachraoui~\cite{AEB2025}.}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{AEB2025}
+G.~E.~Andrews and M.~El~Bachraoui, \emph{Certain positive $q$-series and inequalities for two-color partitions}, \href{https://arxiv.org/abs/2507.09276}{arXiv:2507.09276} (2025); published in \emph{Arabian Journal of Mathematics} \textbf{15}(2) (2026), 551--560.
+
+\bibitem{CW2026}
+S.~Chern and C.~Wang, \emph{Proof of the Andrews--El Bachraoui positivity conjecture}, \href{https://arxiv.org/abs/2601.19845}{arXiv:2601.19845} (2026).
+
+\bibitem{GR2004}
+G.~Gasper and M.~Rahman, \emph{Basic Hypergeometric Series}, 2nd ed., Encyclopedia of Mathematics and its Applications, Vol.~96, Cambridge University Press, 2004.
+
+\bibitem{LX2026}
+E.~H.~Liu and E.~X.~W.~Xia, \emph{A proof of Andrews--El Bachraoui's conjecture on the parity of coefficients of a $q$-series}, \href{https://arxiv.org/abs/2607.07145}{arXiv:2607.07145} (2026).
+\end{thebibliography}
+
+\end{document}

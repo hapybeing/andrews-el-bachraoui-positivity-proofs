@@ -1,2 +1,32 @@
-# andrews-el-bachraoui-positivity-proofs
-Elementary proofs and Python/SymPy verification of Conjectures 2, 3, 4, and 5 of Andrews and El Bachraoui (arXiv:2507.09276) on two-color partition positivity
+# Elementary Proofs of Four Positivity Conjectures of Andrews and El Bachraoui (arXiv:2507.09276)
+
+Complete, self-contained elementary proofs and Python/SymPy verification for **Conjectures 2, 3, 4, and 5** of George E. Andrews and Mohamed El Bachraoui, *"Certain positive $q$-series and inequalities for two-color partitions"* ([arXiv:2507.09276](https://arxiv.org/abs/2507.09276); *Arabian Journal of Mathematics* 15(2), 551–560, 2026).
+
+*(Note: Conjecture 1 was proved by Shane Chern and Chun Wang in [arXiv:2601.19845](https://arxiv.org/abs/2601.19845).)*
+
+## Main Results Proved
+
+| Conjecture | Statement | Analytical Threshold | Finite Exact Verification |
+| :--- | :--- | :--- | :--- |
+| **Conjecture 2** | $C'(2, 4, n) \ge 0$ for all $n \ge 0$ | $n \ge 1271$ | $0 \le n \le 1270$ ($0$ negatives; $> 0$ for $n \ge 4$) |
+| **Conjecture 3** | $D'(2, 2, n) \ge 0$ for all $n \ge 0$ | $n \ge 438$ | $0 \le n \le 437$ ($0$ negatives) |
+| **Conjecture 4** | $D'(2, 3, n) < 0 \iff n \in \{10, 22\}$ | $n \ge 3696$ | $0 \le n \le 3695$ (unique negatives at $n = 10, 22$, both $-1$) |
+| **Conjecture 5** | $D'(k, m, n)$ eventually positive for all $k > m \ge 1$ | All $k > m \ge 1$ ($A_k > B_k$ via Wallis's inequality) | Direct $q$-series checked for $1 \le m < k \le 5$ |
+
+## Repository Contents
+
+- `andrews_el_bachraoui_conjectures_proof.tex` — Complete self-contained LaTeX manuscript.
+- `verify_andrews_el_bachraoui.py` — Standalone Python/SymPy verification script checking all symbolic partial-fraction identities, Wallis ratio monotonicity, direct $q$-series agreement, Lemmas 1–3, and all finite verification ranges.
+- `.github/workflows/verify.yml` — Automated GitHub Actions CI running the verification suite on every push.
+- `.zenodo.json` and `CITATION.cff` — Citation and Zenodo archiving metadata.
+
+## Running Verification Locally
+
+```bash
+pip install sympy
+python3 verify_andrews_el_bachraoui.py
+```
+
+## License
+
+MIT License (code) / CC-BY-4.0 (manuscript). Author: **Gaurang Kumar**.

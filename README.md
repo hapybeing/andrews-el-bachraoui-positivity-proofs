@@ -6,18 +6,22 @@ Complete, self-contained elementary proofs and Python/SymPy verification for **C
 
 *(Note: Conjecture 1 was proved by Shane Chern and Chun Wang in [arXiv:2601.19845](https://arxiv.org/abs/2601.19845).)*
 
-## Citation
+## Citation & OEIS Sequences
 
 - **Zenodo Concept DOI (all versions):** [https://doi.org/10.5281/zenodo.24829975](https://doi.org/10.5281/zenodo.24829975)
 - **Version v1.0.0 DOI:** [https://doi.org/10.5281/zenodo.24829976](https://doi.org/10.5281/zenodo.24829976)
+- **OEIS Sequences:**
+  - [A403207](https://oeis.org/A403207) — $C'(2, 4, n)$ (Conjecture 2)
+  - [A403302](https://oeis.org/A403302) — $D'(2, 2, n)$ (Conjecture 3)
+  - [A403303](https://oeis.org/A403303) — $D'(2, 3, n)$ (Conjecture 4)
 
 ## Main Results Proved
 
 | Conjecture | Statement | Analytical Threshold | Finite Exact Verification |
 | :--- | :--- | :--- | :--- |
-| **Conjecture 2** | $C'(2, 4, n) \ge 0$ for all $n \ge 0$ | $n \ge 1271$ | $0 \le n \le 1270$ ($0$ negatives; $> 0$ for $n \ge 4$) |
-| **Conjecture 3** | $D'(2, 2, n) \ge 0$ for all $n \ge 0$ | $n \ge 438$ | $0 \le n \le 437$ ($0$ negatives) |
-| **Conjecture 4** | $D'(2, 3, n) < 0 \iff n \in \{10, 22\}$ | $n \ge 3696$ | $0 \le n \le 3695$ (unique negatives at $n = 10, 22$, both $-1$) |
+| **Conjecture 2** | $C'(2, 4, n) \ge 0$ for all $n \ge 0$ ([A403207](https://oeis.org/A403207)) | $n \ge 1271$ | $0 \le n \le 1270$ ($0$ negatives; $> 0$ for $n \ge 4$) |
+| **Conjecture 3** | $D'(2, 2, n) \ge 0$ for all $n \ge 0$ ([A403302](https://oeis.org/A403302)) | $n \ge 438$ | $0 \le n \le 437$ ($0$ negatives) |
+| **Conjecture 4** | $D'(2, 3, n) < 0 \iff n \in \{10, 22\}$ ([A403303](https://oeis.org/A403303)) | $n \ge 3696$ | $0 \le n \le 3695$ (unique negatives at $n = 10, 22$, both $-1$) |
 | **Conjecture 5** | $D'(k, m, n)$ eventually positive for all $k > m \ge 1$ | All $k > m \ge 1$ ($A_k > B_k$ via Wallis's inequality) | Direct $q$-series checked for $1 \le m < k \le 5$ |
 
 ## Repository Contents
